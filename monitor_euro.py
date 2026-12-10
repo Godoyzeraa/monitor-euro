@@ -4,6 +4,8 @@ import requests
 TELEGRAM_TOKEN = "8618451867:AAHK353F_M5YjibXg8kqyXPSL7H3OFC3dgw"
 TELEGRAM_CHAT_ID = "7751653069"
 LIMITE_PRECO = 6.00  # Ajuste o valor máximo desejado
+MARGEM_ASTROPAY = 1.015
+LIMITE_PRECO_COMERCIAL = 6.00
 
 def obter_cotacao_euro():
     headers = {
@@ -47,6 +49,7 @@ def enviar_mensagem_telegram(mensagem):
 
 # Execução única
 cotacao = obter_cotacao_euro()
+cotacao_comercial = cotacao
 
 if cotacao_comercial is not None:
     # Calcula o valor aproximado cobrado pela AstroPay
