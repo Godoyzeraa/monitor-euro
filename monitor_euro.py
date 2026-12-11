@@ -1,7 +1,9 @@
+import os
+
 import requests
 
 # Credenciais e Configurações
-TELEGRAM_TOKEN = "8618451867:AAHK353F_M5YjibXg8kqyXPSL7H3OFC3dgw"
+TELEGRAM_TOKEN = os.environ.get("TELEGRAM_TOKEN")
 TELEGRAM_CHAT_ID = "7751653069"
 LIMITE_PRECO = 6.00  # Ajuste o valor máximo desejado
 MARGEM_ASTROPAY = 1.015
@@ -34,6 +36,9 @@ def obter_cotacao_euro():
         return None
 
 def enviar_mensagem_telegram(mensagem):
+    if not TELEGRAM_TOKEN:
+        print("TELEGRAM_TOKEN não configurado; notificação não enviada.")
+        return
     url = f"https://api.telegram.org/bot{TELEGRAM_TOKEN}/sendMessage"
     payload = {
         "chat_id": TELEGRAM_CHAT_ID,
